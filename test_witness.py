@@ -40,3 +40,13 @@ class Witness(unittest.TestCase):
 
     def test_header_only(self):
         self.assertEqual(diff("id,x", "id,x")["unchanged"], 0)
+
+
+class Report(unittest.TestCase):
+    def test_header(self):
+        from report import render
+
+        html = render(diff("id,<script>\na,secret", "id,<script>\na,other"))
+        self.assertIn("&lt;script&gt;", html)
+        self.assertNotIn("<script>", html)
+        self.assertNotIn("secret", html)

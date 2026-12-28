@@ -19,3 +19,7 @@ A temporary SQLite table indexes keyed fingerprints of each source key and share
 Reports reveal schema names and aggregate counts. Use trusted column headings. Source files remain on disk. This tool does not encrypt those files. Input must be UTF-8 CSV with unique nonempty headers and unique nonblank keys. Values compare as exact strings, including whitespace and leading zeros. Column order and row order are ignored. Added and removed columns are reported separately from shared-cell changes.
 
 Run `python3 -m unittest` for the regression suite.
+
+## Offline visual report
+
+Run `python3 witness.py old.csv new.csv --key id --html > review.html` and open the file in a browser. The report uses no external resources. Exit codes are unchanged. Treat labels in the report as private.

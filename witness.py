@@ -68,6 +68,11 @@ def main():
     p.add_argument("before")
     p.add_argument("after")
     p.add_argument("--key", required=True)
+    p.add_argument(
+        "--html",
+        action="store_true",
+        help="emit an offline HTML report instead of JSON",
+    )
     args = p.parse_args()
     try:
         with open(args.before, newline="", encoding="utf-8-sig") as a, open(
@@ -78,7 +83,12 @@ def main():
         p.error(
             "Check CSV structure, unique nonblank keys and available temporary storage."
         )
-    print(json.dumps(out, indent=2))
+    if args.html:
+        from report import render
+
+        print(render(out))
+    else:
+        print(json.dumps(out, indent=2))
     return int(
         any(
             out[k]
