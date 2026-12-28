@@ -1,0 +1,12 @@
+{
+  "added_columns": [],
+  "removed_columns": [],
+  "inserted": 1,
+  "deleted": 1,
+  "changed": 1,
+  "unchanged": 1,
+  "changed_cells": {
+    "amount": 1,
+    "currency": 0
+  }
+}
