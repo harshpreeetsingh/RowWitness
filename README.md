@@ -23,3 +23,7 @@ Run `python3 -m unittest` for the regression suite.
 ## Offline visual report
 
 Run `python3 witness.py old.csv new.csv --key id --html > review.html` and open the file in a browser. The report uses no external resources. Exit codes are unchanged. Treat labels in the report as private.
+
+## Community
+
+[Join the Discord](https://discord.gg/yzRuSd8bgT) for setup help, troubleshooting and ideas. Mention **RowWitness** in **#app-support**. Use GitHub Issues for reproducible bugs and report security concerns privately.
